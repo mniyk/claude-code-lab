@@ -1,7 +1,12 @@
+import os
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for
+from flask_wtf import CSRFProtect
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", os.urandom(32))
+CSRFProtect(app)
+
 DB_PATH = "tasks.db"
 
 
@@ -59,4 +64,7 @@ def delete(task_id):
 
 if __name__ == "__main__":
     init_db()
-    app.run(debug=True)
+    app.run(
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+        host="127.0.0.1",
+    )

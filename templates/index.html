@@ -151,6 +151,7 @@
     <h1>タスク整理</h1>
 
     <form class="add-form" action="/add" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="text" name="title" placeholder="新しいタスクを入力..." autofocus required>
       <button type="submit">追加</button>
     </form>
@@ -165,12 +166,14 @@
           <span class="task-title">{{ task.title }}</span>
 
           <form action="/toggle/{{ task.id }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class="btn-toggle" type="submit">
               {% if task.done %}未完了に戻す{% else %}完了{% endif %}
             </button>
           </form>
 
           <form action="/delete/{{ task.id }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button class="btn-delete" type="submit">削除</button>
           </form>
         </div>
